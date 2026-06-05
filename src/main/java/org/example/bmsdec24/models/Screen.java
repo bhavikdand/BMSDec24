@@ -1,18 +1,29 @@
 package org.example.bmsdec24.models;
 
-import jakarta.persistence.*;
-import lombok.Data;
+import jakarta.persistence.CollectionTable;
+import jakarta.persistence.Column;
+import jakarta.persistence.ElementCollection;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 
 import java.util.List;
 
+@Entity(name = "screens")
+public class Screen extends BaseModel {
 
-@Entity
-public class Screen extends BaseModel{
     private String name;
-    @OneToMany
-    private List<Seat> seats;
-    @Enumerated(value = EnumType.ORDINAL)
+
+    @ManyToOne
+    @JoinColumn(name = "theatre_id")
+    private Theatre theatre;
+
     @ElementCollection
+    @Enumerated(EnumType.STRING)
+    @CollectionTable(name = "screen_features", joinColumns = @JoinColumn(name = "screen_id"))
+    @Column(name = "feature")
     private List<Feature> features;
 
     public String getName() {
@@ -23,12 +34,12 @@ public class Screen extends BaseModel{
         this.name = name;
     }
 
-    public List<Seat> getSeats() {
-        return seats;
+    public Theatre getTheatre() {
+        return theatre;
     }
 
-    public void setSeats(List<Seat> seats) {
-        this.seats = seats;
+    public void setTheatre(Theatre theatre) {
+        this.theatre = theatre;
     }
 
     public List<Feature> getFeatures() {

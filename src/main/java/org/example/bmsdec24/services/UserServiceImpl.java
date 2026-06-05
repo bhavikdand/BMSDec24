@@ -3,28 +3,27 @@ package org.example.bmsdec24.services;
 import org.example.bmsdec24.exceptions.UserAlreadyPresentException;
 import org.example.bmsdec24.models.User;
 import org.example.bmsdec24.repos.UserRepository;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
-public class UserServiceImpl implements UserService{
+public class UserServiceImpl implements UserService {
 
-    private UserRepository userRepository;
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    @Autowired
-    public UserServiceImpl(UserRepository userRepository) {
+    public UserServiceImpl(UserRepository userRepository, PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     @Override
     public User signupUser(String name, String email, String password) throws UserAlreadyPresentException {
-        if(userRepository.findByEmail(email) != null){
-            throw new UserAlreadyPresentException("User is already present in DB");
+        if (userRepository.findByEmail(email) != null) {
+            throw new UserAlreadyPresentException("An account already exists for email: " + email);
         }
 
-        BCryptPasswordEncoder bCryptPasswordEncoder = new BCryptPasswordEncoder();
-        String encodedPassword = bCryptPasswordEncoder.encode(password);
+        String encodedPassword = passwordEncoder.encode(password);
         User user = new User();
         user.setPassword(encodedPassword);
         user.setName(name);
