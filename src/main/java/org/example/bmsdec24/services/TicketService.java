@@ -1,12 +1,18 @@
 package org.example.bmsdec24.services;
 
-import org.example.bmsdec24.exceptions.InvalidUserException;
-import org.example.bmsdec24.exceptions.SomeOrAllSeatsAreUnavailable;
-import org.example.bmsdec24.models.Ticket;
-
-import java.util.List;
+import org.example.bmsdec24.dtos.TicketResponseDto;
+import org.example.bmsdec24.dtos.TicketValidationResponseDto;
+import org.example.bmsdec24.exceptions.InvalidTicketException;
+import org.example.bmsdec24.exceptions.TicketNotFoundException;
 
 public interface TicketService {
 
-    public Ticket bookTicket(int userId, List<Integer> showSeatId) throws InvalidUserException, SomeOrAllSeatsAreUnavailable;
+    TicketResponseDto issueTicket(int bookingId) throws InvalidTicketException;
+
+    TicketResponseDto getTicketForBooking(int bookingId) throws TicketNotFoundException;
+
+    TicketValidationResponseDto validateTicket(String qrPayload, String bookingReference)
+            throws InvalidTicketException, TicketNotFoundException;
+
+    void revokeTicketForBooking(int bookingId);
 }

@@ -3,19 +3,25 @@ package org.example.bmsdec24.models;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
-import lombok.Data;
 
-@Data
 @Entity(name = "show_seats")
-public class ShowSeat extends BaseModel{
+public class ShowSeat extends BaseModel {
+
     @ManyToOne
+    @JoinColumn(name = "show_id")
     private Show show;
+
     @ManyToOne
+    @JoinColumn(name = "seat_id")
     private Seat seat;
-    @Enumerated(value = EnumType.ORDINAL)
+
+    @Enumerated(EnumType.STRING)
     private SeatStatus seatStatus;
+
     @ManyToOne
+    @JoinColumn(name = "booked_by_user_id")
     private User bookedBy;
 
     public Show getShow() {

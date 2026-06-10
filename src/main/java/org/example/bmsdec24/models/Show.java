@@ -1,18 +1,25 @@
 package org.example.bmsdec24.models;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
-import lombok.Data;
+import jakarta.persistence.Temporal;
+import jakarta.persistence.TemporalType;
 
 import java.util.Date;
 
-@Data
 @Entity(name = "shows")
-public class Show extends BaseModel{
+public class Show extends BaseModel {
+
     @ManyToOne
+    @JoinColumn(name = "screen_id")
     private Screen screen;
+
     @ManyToOne
+    @JoinColumn(name = "movie_id")
     private Movie movie;
+
+    @Temporal(TemporalType.TIMESTAMP)
     private Date startTime;
 
     public Screen getScreen() {
